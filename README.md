@@ -2,21 +2,19 @@
 
 B.Tech CSE (AI & ML), 3rd year, Lloyd Institute of Engineering and Technology, Greater Noida. Google Summer of Code 2026 contributor with the STE||AR Group (HPX).
 
-I work on two things: C++26 reflection for a distributed runtime, and a pre-registered study of Formula 1's 2026 energy rules.
+I work on two things: C++26 reflection for a distributed runtime, and what public data can and cannot reveal about the batteries of 2026 Formula 1 cars.
 
-### ERS-Lens: Formula 1 2026 energy deployment
+### ERS-Lens: the hidden batteries of 2026 Formula 1 cars
 
-The 2026 cars split power between the engine and a battery, and drivers slow down on straights when the battery runs dry (super-clipping). ERS-Lens works out the lap-time-optimal way to spend the battery and tests that against real laps.
+Almost half of a 2026 F1 car's power comes from a battery that the public data never shows. ERS-Lens asks what can be known at all, measures that, and writes its predictions down before the data that tests them.
 
-- Dynamic programming over position, speed and charge, written in JAX with a CUDA kernel and a NumPy twin
-- Every result comes with a weak-duality certificate that bounds how far a solution can be from optimal
-- Built on public OpenF1 telemetry only
-- Predictions were written down with pass marks before the data was run, and the ones that failed are in the log next to the ones that held
-- One prediction held on 17 of 17 circuits; others held on 15 of 18 and 13 of 16
-- 2027 forecast frozen before the season: SHA-256 recorded, tagged `forecast-2027-v1`, archived on Zenodo (DOI 10.5281/zenodo.24238738) and registered on OSF (https://osf.io/fh6mx)
-- 197 tests, and one command rebuilds every headline number from the committed results with no GPU
+- Shows that speed alone cannot reveal battery use: two legal cars can drive the same straight at the same speed with 2.53 MJ of difference, 63% of the battery window
+- Tested blind on a real electric car (public Laguna Seca recording, estimate sealed first): median error 6.7% on battery energy per lap; one of three laps fell outside its range
+- Two independent solvers: dynamic programming in C++, CUDA and JAX, checked by a whole-lap nonlinear program
+- Every hypothesis, mistake and withdrawn claim stays in a public log; about 500 tests, including tests of the numbers in the text
+- The whole 2027 season is forecast under a protocol fixed in advance ([OSF registration](https://osf.io/fh6mx), [Zenodo](https://doi.org/10.5281/zenodo.24238738))
 
-Repo: [github.com/Priyanshi507/ers-lens](https://github.com/Priyanshi507/ers-lens)
+Repo: [github.com/Priyanshi507/ers-lens](https://github.com/Priyanshi507/ers-lens) · Live site: [priyanshi507.github.io/ers-lens](https://priyanshi507.github.io/ers-lens/)
 
 ### GSoC 2026: C++26 reflection for HPX
 
